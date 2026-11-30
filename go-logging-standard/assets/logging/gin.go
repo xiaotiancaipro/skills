@@ -7,19 +7,22 @@ import (
 	"runtime/debug"
 	"strings"
 	"time"
+	"unicode"
 
 	"github.com/gin-gonic/gin"
 )
 
-var sensitiveQueryKeySeparators = strings.NewReplacer("_", "", "-", "", ".", "")
+var sensitiveQueryKeySeparators = strings.NewReplacer("_", "", "-", "", ".", "", "[", "", "]", "")
 
-var sensitiveQueryKeySuffixes = []string{
-	"password", "passwd", "passphrase", "passcode", "passkey",
+var sensitiveQueryKeyFragments = []string{
+	"password", "passwd", "passphrase", "passcode", "passkey", "pwd",
 	"token", "jwt", "bearer", "apikey", "accesskey", "clientkey",
-	"privatekey", "secretkey", "encryptionkey", "secret", "credential",
-	"credentials", "session", "sessionid", "sessid", "cookie",
-	"auth", "authorization", "signature", "sig",
+	"privatekey", "secretkey", "encryptionkey", "signingkey", "masterkey",
+	"secret", "credential", "credentials", "session", "sessionid", "sessid",
+	"cookie", "authorization", "signature", "verifier", "assertion",
 }
+
+var sensitiveQueryKeySuffixes = []string{"auth", "sig"}
 
 // ConfigureGin routes Gin's internal debug output through the shared log format.
 func ConfigureGin() {
@@ -32,11 +35,12 @@ func ConfigureGin() {
 // GinRecovery records panics in the shared log format and returns HTTP 500.
 func GinRecovery() gin.HandlerFunc {
 	return gin.CustomRecoveryWithWriter(nil, func(c *gin.Context, recovered any) {
+		message := flattenLogMessage(fmt.Sprint(recovered))
 		writeMultilineAt(
 			levelError,
 			moduleGin,
 			callerLocation(0),
-			fmt.Sprintf("panic recovered: %v\n%s", recovered, strings.TrimSpace(string(debug.Stack()))),
+			fmt.Sprintf("panic recovered: %s\n%s", message, strings.TrimSpace(string(debug.Stack()))),
 		)
 		c.AbortWithStatus(http.StatusInternalServerError)
 	})
@@ -107,14 +111,26 @@ func sanitizeRawQuery(rawQuery string) string {
 func isSensitiveQueryKey(key string) bool {
 	compact := strings.ToLower(strings.TrimSpace(key))
 	compact = sensitiveQueryKeySeparators.Replace(compact)
-	compact = strings.TrimSuffix(compact, "[]")
 	if compact == "" {
 		return false
 	}
 
+	for _, token := range strings.FieldsFunc(key, isSensitiveQueryKeyTokenSeparator) {
+		switch strings.ToLower(token) {
+		case "pwd", "pass", "sid", "otp", "pin", "auth", "sig", "verifier", "assertion":
+			return true
+		}
+	}
+
 	switch compact {
-	case "pwd", "key", "sid", "code", "authcode", "otp", "pin":
+	case "key", "code", "authcode", "oauthcode":
 		return true
+	}
+
+	for _, fragment := range sensitiveQueryKeyFragments {
+		if strings.Contains(compact, fragment) {
+			return true
+		}
 	}
 
 	for _, suffix := range sensitiveQueryKeySuffixes {
@@ -124,4 +140,8 @@ func isSensitiveQueryKey(key string) bool {
 	}
 
 	return false
+}
+
+func isSensitiveQueryKeyTokenSeparator(r rune) bool {
+	return unicode.IsSpace(r) || strings.ContainsRune("_-.[]", r)
 }

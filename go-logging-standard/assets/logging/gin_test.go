@@ -93,14 +93,24 @@ func TestSanitizeRawQuery(t *testing.T) {
 	}
 }
 
+func TestSanitizeRawQueryExtendedSensitiveKeys(t *testing.T) {
+	got := sanitizeRawQuery("password_confirmation=hidden&user[password]=hidden&oauth_verifier=hidden&access_key_id=hidden&sort=asc")
+	want := "password_confirmation=REDACTED&user[password]=REDACTED&oauth_verifier=REDACTED&access_key_id=REDACTED&sort=asc"
+	if got != want {
+		t.Fatalf("sanitizeRawQuery() = %q, want %q", got, want)
+	}
+}
+
 func TestSensitiveQueryKeys(t *testing.T) {
 	sensitive := []string{
 		"password", "user_password", "passwd", "passphrase", "x-passphrase",
-		"pwd", "key", "api-key", "access_key", "client_key", "private_key",
+		"pwd", "db_pass", "db_pwd", "key", "api-key", "api_key_id", "access_key", "access_key_id",
+		"client_key", "private_key", "signing_key", "master_key",
 		"encryption-key", "client_secret", "secret_key", "token", "id_token",
 		"jwt", "x-jwt", "authorization", "x-signature", "x-sig", "session[]",
 		"PHPSESSID", "JSESSIONID", "cookie", "credential", "credentials",
-		"otp", "pin", "sid",
+		"otp", "pin", "sid", "password_confirmation", "user[password]",
+		"oauth_verifier", "code_verifier", "clientSecret", "oauth",
 	}
 	for _, key := range sensitive {
 		if !isSensitiveQueryKey(key) {
@@ -108,7 +118,7 @@ func TestSensitiveQueryKeys(t *testing.T) {
 		}
 	}
 
-	nonSensitive := []string{"sort", "page", "visible", "keyword", "monkey", "postcode", "zipcode", "compass"}
+	nonSensitive := []string{"sort", "page", "visible", "keyword", "monkey", "postcode", "zipcode", "compass", "public_key", "author"}
 	for _, key := range nonSensitive {
 		if isSensitiveQueryKey(key) {
 			t.Errorf("isSensitiveQueryKey(%q) = true, want false", key)
@@ -175,6 +185,35 @@ func TestConfigureGinErrorWriterUsesAdapterCaller(t *testing.T) {
 	pattern := regexp.MustCompile(`(?m)^\d{4}-\d{2}-\d{2} \d{2}:\d{2}:\d{2} - ERROR - GIN  - \[(debug|gin)\.go:\d+\] \[GIN-debug\] \[ERROR\]`)
 	if !pattern.MatchString(buf.String()) {
 		t.Fatalf("Gin error record did not preserve an adapter caller:\n%s", buf.String())
+	}
+}
+
+func TestGinRecoveryFlattensPanicMessage(t *testing.T) {
+	preserveGinState(t)
+	buf := captureOutput(t)
+	gin.SetMode(gin.TestMode)
+
+	r := gin.New()
+	r.Use(GinRecovery())
+	r.GET("/panic", func(*gin.Context) {
+		panic("boom\nFORGED\tline")
+	})
+
+	req := httptest.NewRequest(http.MethodGet, "/panic", nil)
+	w := httptest.NewRecorder()
+	r.ServeHTTP(w, req)
+
+	if w.Code != http.StatusInternalServerError {
+		t.Fatalf("unexpected status: %d", w.Code)
+	}
+
+	got := buf.String()
+	pattern := regexp.MustCompile(`^\d{4}-\d{2}-\d{2} \d{2}:\d{2}:\d{2} - ERROR - GIN  - \[gin\.go:\d+\] panic recovered: boom FORGED line\ngoroutine \d+ \[running\]:\n`)
+	if !pattern.MatchString(got) {
+		t.Fatalf("panic message was not flattened before the stack:\n%s", got)
+	}
+	if strings.Contains(got, "\nFORGED") {
+		t.Fatalf("panic message injected an unprefixed line:\n%s", got)
 	}
 }
 
