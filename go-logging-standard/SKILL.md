@@ -83,7 +83,7 @@ When an HTTP framework is present, emit one access record after each request:
 [%3d] [%9s] [%15s] [%7s] <path>
 ```
 
-The fields are HTTP status, latency, client IP, method, and path. Append Gin private errors after the path when present. Sanitize sensitive query parameters before writing the path; raw query values such as tokens, passwords, API keys, sessions, signatures, and authorization values must never reach the log.
+The fields are HTTP status, latency, client IP, method, and path. Append Gin private errors after the path when present. Sanitize sensitive query parameters before writing the path; raw query values such as tokens, passwords, API keys, sessions, signatures, authorization values, and OAuth verifiers must never reach the log. Cover nested or bracketed keys such as `user[password]` and prefixed forms such as `password_confirmation`.
 
 Do not log request or response bodies by default.
 
@@ -110,6 +110,7 @@ For GORM, record only slow queries and errors:
 - no bound parameters;
 - flatten line breaks in the adapter;
 - map slow SQL to `INFO`, warnings to `WARN`, and errors or unknown warn-level traces to `ERROR`.
+- classify GORM output from its template and trace arguments, not from marker substrings in SQL or error text.
 
 For another database layer, preserve the same module/level/caller/message contract and apply equivalent parameter filtering.
 
@@ -162,10 +163,10 @@ Verify these invariants:
 - system records match the exact field widths and caller format;
 - access records preserve the status, latency, IP, method, and path order;
 - all normal records stay on one line; only panic stacks may span lines;
-- sensitive query values, including passphrases, JWTs, and private keys, are redacted;
+- sensitive query values, including passphrases, JWTs, private keys, nested password fields, and OAuth verifiers, are redacted;
 - fast database queries are silent;
 - slow database queries are recorded without parameters;
-- GORM warning and error branches map to `WARN` and `ERROR`;
+- GORM warning and error branches map to `WARN` and `ERROR`, even when SQL or error text contains level markers;
 - panic recovery emits exactly one standard record without a framework-owned duplicate;
 - `Warnf`, `Errorf`, `Fatal`, and `Fatalf` match the expected levels and padding;
 - `FATAL` exits with status 1.

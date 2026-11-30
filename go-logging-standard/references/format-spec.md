@@ -192,11 +192,13 @@ Example:
 The path may include a query string, but sensitive values must be replaced before logging. Treat at least the following as sensitive:
 
 - password or passphrase fields;
+- password confirmation and nested or bracketed password fields;
 - access, refresh, ID, or generic token fields;
-- API keys and client secrets;
+- API keys, access-key identifiers, and client secrets;
 - session identifiers and cookies;
 - authorization values;
-- signatures.
+- signatures;
+- OAuth and PKCE verifier values.
 
 Preserve non-sensitive query pairs when practical, and do not record request or response bodies by default.
 
@@ -226,11 +228,14 @@ Level mapping:
 
 | Condition | Level |
 | --- | --- |
-| Message contains `SLOW SQL >=` | `INFO` |
-| Message contains `[info]` | `INFO` |
-| Message contains `[error]` | `ERROR` |
-| Message contains `[warn]` | `WARN` |
-| Other warn-mode traces | `ERROR` |
+| GORM info template | `INFO` |
+| GORM warning template | `WARN` |
+| GORM error template | `ERROR` |
+| GORM trace whose second argument is the slow-query marker string | `INFO` |
+| GORM trace whose second argument is an error | `ERROR` |
+| Unknown trace format | `ERROR` |
+
+Classify the GORM template and trace arguments before rendering the message. Do not search the final SQL or error text for markers: either can legitimately contain strings such as `SLOW SQL >=`, `[info]`, `[warn]`, or `[error]`.
 
 Example:
 
@@ -254,7 +259,7 @@ main.handler(...)
     /path/to/handler.go:20 +0x...
 ```
 
-The first line follows the standard header. Stack lines are an intentional exception to the one-line rule and do not repeat the log prefix.
+The recovered value is flattened to one line before the stack is appended. The first line follows the standard header. Stack lines are an intentional exception to the one-line rule and do not repeat the log prefix.
 
 Suppress the framework's built-in recovery writer. A single panic must produce exactly one log record; routing both the framework recovery output and the custom handler into the logger creates duplicates and often leaks framework formatting or ANSI control codes.
 
@@ -304,10 +309,10 @@ Format tests should verify:
 - timestamp, level, module, caller, and message positions;
 - padding and ` - ` separators;
 - access field widths and order;
-- query redaction, including passphrases, JWTs, private keys, sessions, and signatures;
+- query redaction, including passphrases, JWTs, private keys, sessions, signatures, nested password fields, and OAuth verifiers;
 - one-line flattening of framework debug output and private errors;
 - slow-query-only database logging;
-- GORM warning and error level mapping;
+- GORM warning and error level mapping when SQL or error text contains level markers;
 - parameter filtering;
 - panic recovery with no framework-owned duplicate record;
 - `Warnf`, `Errorf`, `Fatal`, and `Fatalf` formatting;
