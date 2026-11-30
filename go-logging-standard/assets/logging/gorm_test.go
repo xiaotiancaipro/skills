@@ -8,6 +8,7 @@ import (
 	"time"
 
 	"gorm.io/gorm"
+	gormlogger "gorm.io/gorm/logger"
 )
 
 func TestGORMLoggerOnlyLogsSlowQueries(t *testing.T) {
@@ -68,6 +69,57 @@ func TestGORMLoggerWarnLevel(t *testing.T) {
 	}
 	if !strings.Contains(got, "cache degraded: offline") {
 		t.Fatalf("warning message missing:\n%s", got)
+	}
+}
+
+func TestGORMLoggerLevelIgnoresMarkersInMessagesAndSQL(t *testing.T) {
+	tests := []struct {
+		name  string
+		log   func(gormlogger.Interface)
+		level string
+	}{
+		{
+			name: "warning with error and slow markers",
+			log: func(logger gormlogger.Interface) {
+				logger.Warn(context.Background(), "cache SLOW SQL >= [error] [info]")
+			},
+			level: "WARN ",
+		},
+		{
+			name: "error with slow and warning markers",
+			log: func(logger gormlogger.Interface) {
+				logger.Error(context.Background(), "query SLOW SQL >= [warn] [info]")
+			},
+			level: "ERROR",
+		},
+		{
+			name: "slow query with error marker in SQL",
+			log: func(logger gormlogger.Interface) {
+				query := func() (string, int64) { return "SELECT '[error]', '[warn]'", 1 }
+				logger.Trace(context.Background(), time.Now().Add(-(GORMSlowThreshold + time.Millisecond)), query, nil)
+			},
+			level: "INFO ",
+		},
+		{
+			name: "failed query with slow marker in error and SQL",
+			log: func(logger gormlogger.Interface) {
+				query := func() (string, int64) { return "SELECT 'SLOW SQL >=', '[info]'", 0 }
+				logger.Trace(context.Background(), time.Now(), query, errors.New("query failed SLOW SQL >= [info]"))
+			},
+			level: "ERROR",
+		},
+	}
+
+	for _, tt := range tests {
+		t.Run(tt.name, func(t *testing.T) {
+			buf := captureOutput(t)
+			tt.log(GORMLogger())
+
+			got := buf.String()
+			if !strings.Contains(got, " - "+tt.level+" - GORM - [gorm_test.go:") {
+				t.Fatalf("unexpected GORM level for %s:\n%s", tt.name, got)
+			}
+		})
 	}
 }
 

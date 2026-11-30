@@ -30,19 +30,28 @@ func (gormWriter) Printf(format string, args ...any) {
 	message = strings.ReplaceAll(message, "\r\n", " ")
 	message = strings.ReplaceAll(message, "\n", " ")
 
-	level := levelWarn
+	writeAt(gormLogLevel(format, args), moduleGorm, location, message)
+}
+
+func gormLogLevel(format string, args []any) string {
 	switch {
-	case strings.Contains(message, "SLOW SQL >="):
-		level = levelInfo
-	case strings.Contains(message, "[info]"):
-		level = levelInfo
-	case strings.Contains(message, "[error]"):
-		level = levelError
-	case !strings.Contains(message, "[warn]"):
-		// At Warn level, a trace without the slow-query marker is an error trace.
-		level = levelError
+	case strings.HasPrefix(format, "%s\n[info] "):
+		return levelInfo
+	case strings.HasPrefix(format, "%s\n[warn] "):
+		return levelWarn
+	case strings.HasPrefix(format, "%s\n[error] "):
+		return levelError
+	case strings.HasPrefix(format, "%s %s\n[%.3fms] [rows:%v] %s"):
+		// GORM uses the same trace template for slow queries and errors.
+		// The second argument is the slow-query marker string or an error.
+		if len(args) > 1 {
+			if _, slowQuery := args[1].(string); slowQuery {
+				return levelInfo
+			}
+		}
 	}
-	writeAt(level, moduleGorm, location, message)
+
+	return levelError
 }
 
 func splitGORMMessage(message string) (location, body string) {
