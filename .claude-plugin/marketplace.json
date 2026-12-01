@@ -9,12 +9,12 @@
   },
   "plugins": [
     {
-      "name": "go-logging-standard",
+      "name": "logging-standard-go",
       "source": "./",
       "description": "Apply a portable plain-text logging standard to Go services, including Gin and GORM adapters, redaction, and format tests.",
       "strict": false,
       "skills": [
-        "./skills/go-logging-standard"
+        "./skills/logging-standard-go"
       ]
     }
   ]
