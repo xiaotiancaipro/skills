@@ -1,4 +1,4 @@
 interface:
   display_name: "Go Logging Standard"
   short_description: "Apply a consistent plain-text Go logging format"
-  default_prompt: "Use $go-logging-standard to apply a consistent logging format to the current Go project."
+  default_prompt: "Use $logging-standard-go to apply a consistent logging format to the current Go project."

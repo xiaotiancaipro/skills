@@ -1,5 +1,5 @@
 ---
-name: go-logging-standard
+name: logging-standard-go
 description: Define, apply, or review a portable plain-text logging standard for Go services, including fixed fields, levels, HTTP access logs, database logs, and format tests. Use when logging conventions must be shared across Go projects.
 ---
 
