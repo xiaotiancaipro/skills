@@ -1,0 +1,21 @@
+{
+  "$schema": "https://json.schemastore.org/claude-code-marketplace.json",
+  "name": "xiaotiancaipro-skills",
+  "version": "1.0.0",
+  "description": "Reusable agent skills for portable engineering standards",
+  "owner": {
+    "name": "xiaotiancaipro",
+    "url": "https://github.com/xiaotiancaipro"
+  },
+  "plugins": [
+    {
+      "name": "go-logging-standard",
+      "source": "./",
+      "description": "Apply a portable plain-text logging standard to Go services, including Gin and GORM adapters, redaction, and format tests.",
+      "strict": false,
+      "skills": [
+        "./skills/go-logging-standard"
+      ]
+    }
+  ]
+}
