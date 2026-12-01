@@ -8,7 +8,7 @@ Each skill is self-contained under `skills/<name>/` and can be installed indepen
 
 | Skill | Purpose |
 | --- | --- |
-| [`go-logging-standard`](./skills/go-logging-standard/SKILL.md) | Apply or review a portable plain-text logging standard for Go services, including system logs, Gin access logs, GORM query logs, panic recovery, redaction, and format tests. |
+| [`logging-standard-go`](./skills/logging-standard-go/SKILL.md) | Apply or review a portable plain-text logging standard for Go services, including system logs, Gin access logs, GORM query logs, panic recovery, redaction, and format tests. |
 
 ## Repository layout
 
@@ -17,7 +17,7 @@ Each skill is self-contained under `skills/<name>/` and can be installed indepen
 ├── .claude-plugin/
 │   └── marketplace.json
 ├── skills/
-│   └── go-logging-standard/
+│   └── logging-standard-go/
 │       ├── SKILL.md
 │       ├── agents/
 │       ├── assets/
@@ -42,17 +42,17 @@ Each skill is self-contained under `skills/<name>/` and can be installed indepen
 Copy the skill folder into the skills directory used by your agent. For Codex and Claude, that is commonly:
 
 ```bash
-cp -R skills/go-logging-standard "${CODEX_HOME:-$HOME/.codex}/skills/"
-cp -R skills/go-logging-standard "$HOME/.claude/skills/"
+cp -R skills/logging-standard-go "${CODEX_HOME:-$HOME/.codex}/skills/"
+cp -R skills/logging-standard-go "$HOME/.claude/skills/"
 ```
 
-Then invoke it by name, for example: `Use $go-logging-standard to standardize logging in this Go service.`
+Then invoke it by name, for example: `Use $logging-standard-go to standardize logging in this Go service.`
 
 ### Claude Code marketplace
 
 ```text
 /plugin marketplace add xiaotiancaipro/skill
-/plugin install go-logging-standard@xiaotiancaipro-skills
+/plugin install logging-standard-go@xiaotiancaipro-skills
 ```
 
 ## Add another skill
@@ -70,7 +70,7 @@ See [`spec/agent-skills-spec.md`](./spec/agent-skills-spec.md) for the repositor
 The Go skill includes its own module and tests:
 
 ```bash
-cd skills/go-logging-standard
+cd skills/logging-standard-go
 go test ./...
 go vet ./...
 ```
