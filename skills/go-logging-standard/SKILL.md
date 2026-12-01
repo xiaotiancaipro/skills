@@ -73,7 +73,7 @@ Copy only the files the target needs. Copy `test_helpers_test.go` with any test 
 - The Gin adapter requires Gin `v1.10.0` or newer because it uses `gin.DebugPrintFunc`. Gin `v1.10.0` requires Go 1.20 or newer.
 - The GORM adapter requires a GORM release that provides `logger.Config.ParameterizedQueries` and `ParamsFilter`; it is verified against GORM `v1.25.12` and newer.
 - Newer Gin releases can raise their Go requirement; choose a Gin version supported by the target toolchain.
-- This repository pins Go 1.20 and the minimum tested Gin and GORM releases so verification is repeatable.
+- The bundled test module pins Go 1.20 and the minimum tested Gin and GORM releases so verification is repeatable.
 
 ## HTTP access records
 
@@ -145,7 +145,7 @@ Do not record the same error at every layer. Record it where the code decides to
 
 ## Validation
 
-Run the repository checks with:
+Run these checks from this skill directory:
 
 ```bash
 go test ./...
@@ -173,7 +173,7 @@ Verify these invariants:
 
 ## Detailed reference
 
-Read [references/format-spec.md](references/format-spec.md) when implementing the full standard, reviewing compatibility, defining level semantics, or adding a new framework adapter.
+Read [references/format-spec.md](./references/format-spec.md) when implementing the full standard, reviewing compatibility, defining level semantics, or adding a new framework adapter.
 
 ## Change control
 

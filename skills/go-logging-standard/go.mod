@@ -1,4 +1,4 @@
-module github.com/xiaotiancaipro/skill
+module github.com/xiaotiancaipro/skill/skills/go-logging-standard
 
 go 1.20
 

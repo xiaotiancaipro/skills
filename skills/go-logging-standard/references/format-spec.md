@@ -6,6 +6,22 @@
 
 This specification defines a portable plain-text logging format. It is intentionally simple: the output can be read by humans, parsed with a regular expression, or forwarded unchanged to a log collector.
 
+## Contents
+
+- [1. Design overview](#1-design-overview)
+- [2. Record format](#2-record-format)
+- [3. Levels](#3-levels)
+- [4. Modules](#4-modules)
+- [5. System records](#5-system-records)
+- [6. HTTP access records](#6-http-access-records)
+- [7. Database records](#7-database-records)
+- [8. Panic records](#8-panic-records)
+- [9. Security and privacy](#9-security-and-privacy)
+- [10. Operational constraints](#10-operational-constraints)
+- [11. Known limitations](#11-known-limitations)
+- [12. Validation](#12-validation)
+- [13. Change control](#13-change-control)
+
 ## 1. Design overview
 
 | Item | Convention |
@@ -31,7 +47,7 @@ The standard does not require a particular package path. A common placement is a
 | Core logger | Go 1.18 or newer |
 | Gin adapter | Gin `v1.10.0` or newer; Go 1.20 or newer with Gin `v1.10.0` |
 | GORM adapter | A release that provides `logger.Config.ParameterizedQueries` and `ParamsFilter`; verified with GORM `v1.25.12` and newer |
-| Repository test module | Go 1.20, Gin `v1.10.0`, GORM `v1.25.12` |
+| Bundled test module | Go 1.20, Gin `v1.10.0`, GORM `v1.25.12` |
 
 Newer Gin releases can raise their Go requirement. Select a version supported by the target project's toolchain.
 
