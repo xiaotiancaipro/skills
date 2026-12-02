@@ -9,12 +9,12 @@
   },
   "plugins": [
     {
-      "name": "front-end-design",
+      "name": "frontend-design",
       "source": "./",
       "description": "Apply or review a token-driven product UI system for typography, spacing, sizing, layout, responsive behavior, interaction states, and accessibility.",
       "strict": false,
       "skills": [
-        "./skills/front-end-design"
+        "./skills/frontend-design"
       ]
     },
     {
