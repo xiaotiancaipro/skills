@@ -1,9 +1,9 @@
 ---
-name: front-end-design
+name: frontend-design
 description: Apply or review a token-driven UI system for product interfaces in React, Tailwind, or shadcn-style projects. Use for typography, spacing, component sizing, responsive layout, interaction states, and accessibility. Do not use for brand identity, illustration, campaign art direction, or full application scaffolding.
 ---
 
-# Front-end Design
+# Frontend Design
 
 Use this skill to make product UI coherent, readable, and production-ready while preserving the target project's design system.
 
