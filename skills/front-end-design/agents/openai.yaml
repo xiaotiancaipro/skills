@@ -1,0 +1,4 @@
+interface:
+  display_name: "Front-end Design"
+  short_description: "Enforce UI tokens, sizing, layout, and states"
+  default_prompt: "Use $front-end-design to audit this product UI against its existing design tokens and fix typography, spacing, responsive behavior, states, and accessibility."
