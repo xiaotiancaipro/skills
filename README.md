@@ -39,15 +39,29 @@ Each skill is self-contained under `skills/<name>/` and can be installed indepen
 │   ├── image-captcha-auth-go/
 │   │   ├── SKILL.md
 │   │   ├── agents/
+│   │   │   └── openai.yaml
 │   │   ├── assets/
 │   │   │   └── go/
 │   │   │       └── captcha/
-│   │   └── references/
+│   │   │           ├── captcha.go
+│   │   │           └── captcha_test.go
+│   │   ├── references/
+│   │   │   ├── implementation-guide.md
+│   │   │   └── security-and-operations.md
+│   │   └── go.mod
 │   └── logging-standard-go/
 │       ├── SKILL.md
 │       ├── agents/
+│       │   └── openai.yaml
 │       ├── assets/
 │       │   └── logging/
+│       │       ├── gin.go
+│       │       ├── gin_test.go
+│       │       ├── gorm.go
+│       │       ├── gorm_test.go
+│       │       ├── logger.go
+│       │       ├── logger_test.go
+│       │       └── test_helpers_test.go
 │       ├── references/
 │       │   └── format-spec.md
 │       ├── go.mod
@@ -56,6 +70,7 @@ Each skill is self-contained under `skills/<name>/` and can be installed indepen
 │   └── agent-skills-spec.md
 ├── template/
 │   └── SKILL.md
+├── .gitignore
 └── README.md
 ```
 
@@ -89,7 +104,8 @@ For authentication UI, invoke `Use $image-captcha-auth-go to implement a server-
 ### Claude Code marketplace
 
 ```text
-/plugin marketplace add xiaotiancaipro/skill
+/plugin marketplace add xiaotiancaipro/skills
+/plugin install frontend-design@xiaotiancaipro-skills
 /plugin install git-commit@xiaotiancaipro-skills
 /plugin install image-captcha-auth-go@xiaotiancaipro-skills
 /plugin install logging-standard-go@xiaotiancaipro-skills
