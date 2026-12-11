@@ -9,6 +9,7 @@ Each skill is self-contained under `skills/<name>/` and can be installed indepen
 | Skill | Purpose |
 | --- | --- |
 | [`frontend-design`](./skills/frontend-design/SKILL.md) | Apply or review a token-driven product UI system for typography, spacing, component sizing, responsive layout, interaction states, and accessibility. |
+| [`git-commit`](./skills/git-commit/SKILL.md) | Create Conventional Commits from the intended changes, automatically split clear topics into focused commits, write messages in the requested language (English by default), and preserve Git's prepared merge messages. |
 | [`logging-standard-go`](./skills/logging-standard-go/SKILL.md) | Apply or review a portable plain-text logging standard for Go services, including system logs, Gin access logs, GORM query logs, panic recovery, redaction, and format tests. |
 
 ## Repository layout
@@ -32,6 +33,8 @@ Each skill is self-contained under `skills/<name>/` and can be installed indepen
 │   │       ├── data-table.md
 │   │       ├── review-rubric.md
 │   │       └── tokens-and-layout.md
+│   ├── git-commit/
+│   │   └── SKILL.md
 │   └── logging-standard-go/
 │       ├── SKILL.md
 │       ├── agents/
@@ -59,6 +62,8 @@ Copy the skill folder into the skills directory used by your agent. For Codex an
 ```bash
 cp -R skills/frontend-design "${CODEX_HOME:-$HOME/.codex}/skills/"
 cp -R skills/frontend-design "$HOME/.claude/skills/"
+cp -R skills/git-commit "${CODEX_HOME:-$HOME/.codex}/skills/"
+cp -R skills/git-commit "$HOME/.claude/skills/"
 cp -R skills/logging-standard-go "${CODEX_HOME:-$HOME/.codex}/skills/"
 cp -R skills/logging-standard-go "$HOME/.claude/skills/"
 ```
@@ -67,10 +72,13 @@ Then invoke it by name, for example: `Use $logging-standard-go to standardize lo
 
 For UI work, invoke `Use $frontend-design to audit this interface against its existing design tokens and fix typography, spacing, responsive behavior, states, and accessibility.`
 
+For commits, invoke `Use $git-commit to automatically split the current changes into focused Conventional Commits.` Add `用中文提交` when Chinese commit messages are required instead of the default English.
+
 ### Claude Code marketplace
 
 ```text
 /plugin marketplace add xiaotiancaipro/skill
+/plugin install git-commit@xiaotiancaipro-skills
 /plugin install logging-standard-go@xiaotiancaipro-skills
 ```
 
