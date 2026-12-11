@@ -10,6 +10,7 @@ Each skill is self-contained under `skills/<name>/` and can be installed indepen
 | --- | --- |
 | [`frontend-design`](./skills/frontend-design/SKILL.md) | Apply or review a token-driven product UI system for typography, spacing, component sizing, responsive layout, interaction states, and accessibility. |
 | [`git-commit`](./skills/git-commit/SKILL.md) | Create Conventional Commits from the intended changes, automatically split clear topics into focused commits, write messages in the requested language (English by default), and preserve Git's prepared merge messages. |
+| [`image-captcha-auth-go`](./skills/image-captcha-auth-go/SKILL.md) | Implement or review server-verified image CAPTCHA flows, including secure generation, one-time verification, shared storage, rate limiting, and web login integration. |
 | [`logging-standard-go`](./skills/logging-standard-go/SKILL.md) | Apply or review a portable plain-text logging standard for Go services, including system logs, Gin access logs, GORM query logs, panic recovery, redaction, and format tests. |
 
 ## Repository layout
@@ -35,6 +36,13 @@ Each skill is self-contained under `skills/<name>/` and can be installed indepen
 │   │       └── tokens-and-layout.md
 │   ├── git-commit/
 │   │   └── SKILL.md
+│   ├── image-captcha-auth-go/
+│   │   ├── SKILL.md
+│   │   ├── agents/
+│   │   ├── assets/
+│   │   │   └── go/
+│   │   │       └── captcha/
+│   │   └── references/
 │   └── logging-standard-go/
 │       ├── SKILL.md
 │       ├── agents/
@@ -64,6 +72,8 @@ cp -R skills/frontend-design "${CODEX_HOME:-$HOME/.codex}/skills/"
 cp -R skills/frontend-design "$HOME/.claude/skills/"
 cp -R skills/git-commit "${CODEX_HOME:-$HOME/.codex}/skills/"
 cp -R skills/git-commit "$HOME/.claude/skills/"
+cp -R skills/image-captcha-auth-go "${CODEX_HOME:-$HOME/.codex}/skills/"
+cp -R skills/image-captcha-auth-go "$HOME/.claude/skills/"
 cp -R skills/logging-standard-go "${CODEX_HOME:-$HOME/.codex}/skills/"
 cp -R skills/logging-standard-go "$HOME/.claude/skills/"
 ```
@@ -74,11 +84,14 @@ For UI work, invoke `Use $frontend-design to audit this interface against its ex
 
 For commits, invoke `Use $git-commit to automatically split the current changes into focused Conventional Commits.` Add `用中文提交` when Chinese commit messages are required instead of the default English.
 
+For authentication UI, invoke `Use $image-captcha-auth-go to implement a server-verified image CAPTCHA flow with secure generation, one-time verification, storage, rate limiting, and login integration.`
+
 ### Claude Code marketplace
 
 ```text
 /plugin marketplace add xiaotiancaipro/skill
 /plugin install git-commit@xiaotiancaipro-skills
+/plugin install image-captcha-auth-go@xiaotiancaipro-skills
 /plugin install logging-standard-go@xiaotiancaipro-skills
 ```
 
@@ -94,12 +107,12 @@ See [`spec/agent-skills-spec.md`](./spec/agent-skills-spec.md) for the repositor
 
 ## Validation
 
-The Go skill includes its own module and tests:
+The Go skills include their own modules and tests:
 
 ```bash
-cd skills/logging-standard-go
-go test ./...
-go vet ./...
+(cd skills/image-captcha-auth-go && go test ./... && go vet ./...)
+
+(cd skills/logging-standard-go && go test ./... && go vet ./...)
 ```
 
 Validate skill frontmatter with the skill-creator `quick_validate.py` script when available. Before publishing, also verify that `name` in each `SKILL.md` matches its folder name, all relative links and reference anchors resolve, every file listed in the marketplace exists, and `references/console-case-study.md` is not linked as a general baseline.
