@@ -13,6 +13,7 @@ Each skill is self-contained under `skills/<name>/` and can be installed indepen
 | [`git-commit`](./skills/git-commit/SKILL.md) | Create Conventional Commits from the intended changes, automatically split clear topics into focused commits, write messages in the requested language (English by default), and preserve Git's prepared merge messages. This is a commit-only workflow: it never edits code or resolves conflicts. |
 | [`image-captcha-auth-go`](./skills/image-captcha-auth-go/SKILL.md) | Implement or review server-verified image CAPTCHA flows, including secure generation, one-time verification, shared storage, rate limiting, and web login integration. |
 | [`logging-standard-go`](./skills/logging-standard-go/SKILL.md) | Apply or review a portable plain-text logging standard for Go services, including system logs, Gin access logs, GORM query logs, panic recovery, redaction, and format tests. |
+| [`go-project-structure`](./skills/go-project-structure/SKILL.md) | Choose, scaffold, or review a proportional enterprise Go repository layout, including package responsibilities, dependency direction, layered or modular evolution, migrations, and multi-binary boundaries. |
 
 ## Repository layout
 
@@ -71,6 +72,11 @@ Each skill is self-contained under `skills/<name>/` and can be installed indepen
 │       │   └── format-spec.md
 │       ├── go.mod
 │       └── go.sum
+│   └── go-project-structure/
+│       ├── SKILL.md
+│       └── references/
+│           ├── layout-profiles.md
+│           └── package-boundaries.md
 ├── .gitignore
 └── README.md
 ```
@@ -94,9 +100,13 @@ cp -R skills/image-captcha-auth-go "${CODEX_HOME:-$HOME/.codex}/skills/"
 cp -R skills/image-captcha-auth-go "$HOME/.claude/skills/"
 cp -R skills/logging-standard-go "${CODEX_HOME:-$HOME/.codex}/skills/"
 cp -R skills/logging-standard-go "$HOME/.claude/skills/"
+cp -R skills/go-project-structure "${CODEX_HOME:-$HOME/.codex}/skills/"
+cp -R skills/go-project-structure "$HOME/.claude/skills/"
 ```
 
 Then invoke it by name, for example: `Use $logging-standard-go to standardize logging in this Go service.`
+
+For a Go repository, invoke `Use $go-project-structure to design or review this backend layout, package boundaries, and migration path.`
 
 To create or revise a skill, invoke `Use $new-skill to create a new self-contained skill and synchronize its README and marketplace metadata.`
 
@@ -115,6 +125,7 @@ For authentication UI, invoke `Use $image-captcha-auth-go to implement a server-
 /plugin install git-commit@xiaotiancaipro-skills
 /plugin install image-captcha-auth-go@xiaotiancaipro-skills
 /plugin install logging-standard-go@xiaotiancaipro-skills
+/plugin install go-project-structure@xiaotiancaipro-skills
 ```
 
 ## Add another skill
@@ -125,12 +136,14 @@ Use [`new-skill`](./skills/new-skill/SKILL.md) as the repository's single author
 
 Apply the validation checklist in [`new-skill`](./skills/new-skill/SKILL.md#validation-checklist) before publishing.
 
-The Go skills include their own modules and tests:
+The executable Go skills include their own modules and tests:
 
 ```bash
 (cd skills/image-captcha-auth-go && go test ./... && go vet ./...)
 
 (cd skills/logging-standard-go && go test ./... && go vet ./...)
 ```
+
+The project-structure skill is guidance-only; validate it by applying it to a target repository and running `gofmt`, `go test ./...`, `go vet ./...`, and `go build ./...` there.
 
 Validate skill frontmatter with the skill-creator `quick_validate.py` script when available. Before publishing, also verify that `name` in each `SKILL.md` matches its folder name, all relative links and reference anchors resolve, every file listed in the marketplace exists, and `references/console-case-study.md` is not linked as a general baseline.
