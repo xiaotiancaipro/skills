@@ -10,7 +10,7 @@ Each skill is self-contained under `skills/<name>/` and can be installed indepen
 | --- | --- |
 | [`new-skill`](./skills/new-skill/SKILL.md) | Create, scaffold, review, or revise Agent Skills using valid frontmatter, the correct resource layout, synchronized collection metadata, and a reusable validation checklist. |
 | [`frontend-design`](./skills/frontend-design/SKILL.md) | Apply or review a token-driven product UI system for typography, spacing, component sizing, responsive layout, interaction states, and accessibility. |
-| [`git-commit`](./skills/git-commit/SKILL.md) | Create Conventional Commits from the intended changes, automatically split clear topics into focused commits, write messages in the requested language (English by default), and preserve Git's prepared merge messages. |
+| [`git-commit`](./skills/git-commit/SKILL.md) | Create Conventional Commits from the intended changes, automatically split clear topics into focused commits, write messages in the requested language (English by default), and preserve Git's prepared merge messages. This is a commit-only workflow: it never edits code or resolves conflicts. |
 | [`image-captcha-auth-go`](./skills/image-captcha-auth-go/SKILL.md) | Implement or review server-verified image CAPTCHA flows, including secure generation, one-time verification, shared storage, rate limiting, and web login integration. |
 | [`logging-standard-go`](./skills/logging-standard-go/SKILL.md) | Apply or review a portable plain-text logging standard for Go services, including system logs, Gin access logs, GORM query logs, panic recovery, redaction, and format tests. |
 
@@ -38,7 +38,9 @@ Each skill is self-contained under `skills/<name>/` and can be installed indepen
 │   │       ├── review-rubric.md
 │   │       └── tokens-and-layout.md
 │   ├── git-commit/
-│   │   └── SKILL.md
+│   │   ├── SKILL.md
+│   │   └── references/
+│   │       └── operations-and-conflicts.md
 │   ├── image-captcha-auth-go/
 │   │   ├── SKILL.md
 │   │   ├── agents/
@@ -100,7 +102,7 @@ To create or revise a skill, invoke `Use $new-skill to create a new self-contain
 
 For UI work, invoke `Use $frontend-design to audit this interface against its existing design tokens and fix typography, spacing, responsive behavior, states, and accessibility.`
 
-For commits, invoke `Use $git-commit to automatically split the current changes into focused Conventional Commits.` Add `用中文提交` when Chinese commit messages are required instead of the default English.
+For commits, invoke `Use $git-commit to automatically split the current changes into focused Conventional Commits.` Add `用中文提交` when Chinese commit messages are required instead of the default English. The skill only stages and commits; it never edits code or resolves conflicts.
 
 For authentication UI, invoke `Use $image-captcha-auth-go to implement a server-verified image CAPTCHA flow with secure generation, one-time verification, storage, rate limiting, and login integration.`
 
