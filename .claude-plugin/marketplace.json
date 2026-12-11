@@ -18,6 +18,15 @@
       ]
     },
     {
+      "name": "git-commit",
+      "source": "./",
+      "description": "Create Conventional Commits from intended changes, automatically split clear topics into focused commits, write messages in any requested language with English as the default, and preserve Git's prepared merge messages.",
+      "strict": false,
+      "skills": [
+        "./skills/git-commit"
+      ]
+    },
+    {
       "name": "logging-standard-go",
       "source": "./",
       "description": "Apply a portable plain-text logging standard to Go services, including Gin and GORM adapters, redaction, and format tests.",
