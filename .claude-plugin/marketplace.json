@@ -10,38 +10,38 @@
   "plugins": [
     {
       "name": "frontend-design",
-      "source": "./",
+      "source": "./skills/frontend-design",
       "description": "Apply or review a token-driven product UI system for typography, spacing, sizing, layout, responsive behavior, interaction states, and accessibility.",
       "strict": false,
       "skills": [
-        "./skills/frontend-design"
+        "./"
       ]
     },
     {
       "name": "git-commit",
-      "source": "./",
+      "source": "./skills/git-commit",
       "description": "Create Conventional Commits from intended changes, automatically split clear topics into focused commits, write messages in any requested language with English as the default, and preserve Git's prepared merge messages.",
       "strict": false,
       "skills": [
-        "./skills/git-commit"
+        "./"
       ]
     },
     {
       "name": "image-captcha-auth-go",
-      "source": "./",
+      "source": "./skills/image-captcha-auth-go",
       "description": "Implement secure server-side image CAPTCHA generation, one-time verification, shared storage, rate limiting, and web login integration.",
       "strict": false,
       "skills": [
-        "./skills/image-captcha-auth-go"
+        "./"
       ]
     },
     {
       "name": "logging-standard-go",
-      "source": "./",
+      "source": "./skills/logging-standard-go",
       "description": "Apply a portable plain-text logging standard to Go services, including Gin and GORM adapters, redaction, and format tests.",
       "strict": false,
       "skills": [
-        "./skills/logging-standard-go"
+        "./"
       ]
     }
   ]
