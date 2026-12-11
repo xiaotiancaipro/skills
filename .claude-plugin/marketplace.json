@@ -9,6 +9,15 @@
   },
   "plugins": [
     {
+      "name": "new-skill",
+      "source": "./skills/new-skill",
+      "description": "Create, scaffold, review, or revise Agent Skills with valid frontmatter, the correct resource layout, synchronized collection metadata, and a reusable validation checklist.",
+      "strict": false,
+      "skills": [
+        "./"
+      ]
+    },
+    {
       "name": "frontend-design",
       "source": "./skills/frontend-design",
       "description": "Apply or review a token-driven product UI system for typography, spacing, sizing, layout, responsive behavior, interaction states, and accessibility.",
