@@ -27,6 +27,15 @@
       ]
     },
     {
+      "name": "image-captcha-auth-go",
+      "source": "./",
+      "description": "Implement secure server-side image CAPTCHA generation, one-time verification, shared storage, rate limiting, and web login integration.",
+      "strict": false,
+      "skills": [
+        "./skills/image-captcha-auth-go"
+      ]
+    },
+    {
       "name": "logging-standard-go",
       "source": "./",
       "description": "Apply a portable plain-text logging standard to Go services, including Gin and GORM adapters, redaction, and format tests.",
