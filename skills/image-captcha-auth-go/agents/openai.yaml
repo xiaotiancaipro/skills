@@ -1,0 +1,4 @@
+interface:
+  display_name: "Image CAPTCHA Auth Go"
+  short_description: "Implement secure image CAPTCHA login flows"
+  default_prompt: "Use $image-captcha-auth-go to implement or review image CAPTCHA generation, verification, storage, and login integration."
