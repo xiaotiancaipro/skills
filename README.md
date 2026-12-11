@@ -13,7 +13,7 @@ Each skill is self-contained under `skills/<name>/` and can be installed indepen
 | [`git-commit`](./skills/git-commit/SKILL.md) | Create Conventional Commits from the intended changes, automatically split clear topics into focused commits, write messages in the requested language (English by default), and preserve Git's prepared merge messages. This is a commit-only workflow: it never edits code or resolves conflicts. |
 | [`image-captcha-auth-go`](./skills/image-captcha-auth-go/SKILL.md) | Implement or review server-verified image CAPTCHA flows, including secure generation, one-time verification, shared storage, rate limiting, and web login integration. |
 | [`logging-standard-go`](./skills/logging-standard-go/SKILL.md) | Apply or review a portable plain-text logging standard for Go services, including system logs, Gin access logs, GORM query logs, panic recovery, redaction, and format tests. |
-| [`go-project-structure`](./skills/go-project-structure/SKILL.md) | Choose, scaffold, or review a proportional enterprise Go repository layout, including package responsibilities, dependency direction, layered or modular evolution, migrations, and multi-binary boundaries. |
+| [`project-structure-go`](./skills/project-structure-go/SKILL.md) | Choose, scaffold, or review a proportional enterprise Go repository layout, including package responsibilities, dependency direction, layered or modular evolution, migrations, and multi-binary boundaries. |
 
 ## Repository layout
 
@@ -72,7 +72,7 @@ Each skill is self-contained under `skills/<name>/` and can be installed indepen
 │       │   └── format-spec.md
 │       ├── go.mod
 │       └── go.sum
-│   └── go-project-structure/
+│   └── project-structure-go/
 │       ├── SKILL.md
 │       └── references/
 │           ├── layout-profiles.md
@@ -100,13 +100,13 @@ cp -R skills/image-captcha-auth-go "${CODEX_HOME:-$HOME/.codex}/skills/"
 cp -R skills/image-captcha-auth-go "$HOME/.claude/skills/"
 cp -R skills/logging-standard-go "${CODEX_HOME:-$HOME/.codex}/skills/"
 cp -R skills/logging-standard-go "$HOME/.claude/skills/"
-cp -R skills/go-project-structure "${CODEX_HOME:-$HOME/.codex}/skills/"
-cp -R skills/go-project-structure "$HOME/.claude/skills/"
+cp -R skills/project-structure-go "${CODEX_HOME:-$HOME/.codex}/skills/"
+cp -R skills/project-structure-go "$HOME/.claude/skills/"
 ```
 
 Then invoke it by name, for example: `Use $logging-standard-go to standardize logging in this Go service.`
 
-For a Go repository, invoke `Use $go-project-structure to design or review this backend layout, package boundaries, and migration path.`
+For a Go repository, invoke `Use $project-structure-go to design or review this backend layout, package boundaries, and migration path.`
 
 To create or revise a skill, invoke `Use $new-skill to create a new self-contained skill and synchronize its README and marketplace metadata.`
 
@@ -125,7 +125,7 @@ For authentication UI, invoke `Use $image-captcha-auth-go to implement a server-
 /plugin install git-commit@xiaotiancaipro-skills
 /plugin install image-captcha-auth-go@xiaotiancaipro-skills
 /plugin install logging-standard-go@xiaotiancaipro-skills
-/plugin install go-project-structure@xiaotiancaipro-skills
+/plugin install project-structure-go@xiaotiancaipro-skills
 ```
 
 ## Add another skill

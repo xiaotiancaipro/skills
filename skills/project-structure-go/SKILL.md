@@ -1,5 +1,5 @@
 ---
-name: go-project-structure
+name: project-structure-go
 description: Use this skill when designing, scaffolding, reviewing, or refactoring the directory and package structure of a Go application or service, especially a backend with HTTP handlers, business services, persistence, SQL migrations, and an optional embedded web UI. It selects a layout proportional to project size, defines package responsibilities and dependency direction, and produces a minimal enterprise-ready repository tree. Do not use it for microservice decomposition, domain modeling, or general Go style, security, and performance review.
 ---
 

@@ -54,8 +54,8 @@
       ]
     },
     {
-      "name": "go-project-structure",
-      "source": "./skills/go-project-structure",
+      "name": "project-structure-go",
+      "source": "./skills/project-structure-go",
       "description": "Design or review a proportional enterprise Go repository layout with explicit package responsibilities, dependency direction, migrations, and modular evolution guidance.",
       "strict": false,
       "skills": [
